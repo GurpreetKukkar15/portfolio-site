@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import clientPromise, { DB_NAME } from "@/lib/mongodb";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,6 +17,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email." }, { status: 400 });
     }
 
+    // Save to MongoDB
     const client = await clientPromise;
     await client.db(DB_NAME).collection("events").insertOne({
       type:      "contact",
@@ -23,6 +27,21 @@ export async function POST(req: NextRequest) {
       timestamp: new Date(),
       date:      new Date().toISOString().slice(0, 10),
     });
+
+    // Send email notification
+    if (process.env.RESEND_API_KEY && process.env.NOTIFY_EMAIL) {
+      await resend.emails.send({
+        from:    "Portfolio <onboarding@resend.dev>",
+        to:      process.env.NOTIFY_EMAIL,
+        subject: `New message from ${name}`,
+        html: `
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Message:</strong></p>
+          <p>${message.replace(/\n/g, "<br/>")}</p>
+        `,
+      });
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
