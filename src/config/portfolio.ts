@@ -197,8 +197,9 @@ export const SKILLS: Skill[] = [
 
 // ---- NAV ----------------------------------------------------
 export const NAV_LINKS = [
-  { label: "ABOUT",    href: "#about"    },
-  { label: "QUESTS",   href: "#projects" },
-  { label: "SKILLS",   href: "#skills"   },
-  { label: "CONTACT",  href: "#contact"  },
+  { label: "ABOUT",      href: "#about"       },
+  { label: "EXTERN",     href: "#externship"  },
+  { label: "QUESTS",     href: "#projects"    },
+  { label: "SKILLS",     href: "#skills"      },
+  { label: "CONTACT",    href: "#contact"     },
 ];
