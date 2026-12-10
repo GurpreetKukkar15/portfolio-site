@@ -23,85 +23,74 @@ const TECH = [
 export default function ExternshipSection() {
   return (
     <section id="externship">
-      {/* Section header */}
-      <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "40px" }}>
-        <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "13px", color: "var(--accent)", fontWeight: 400 }}>02.</span>
-        <h2 style={{ fontSize: "16px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text)" }}>Experience</h2>
-        <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
+      <div className="section-title">
+        <h2>Experience</h2>
+        <div className="rule-line" />
       </div>
 
-      {/* Experience card */}
       <div
         style={{
           background: "var(--card)",
           border: "1px solid var(--border)",
-          borderRadius: "10px",
+          borderRadius: "6px",
           overflow: "hidden",
-          transition: "border-color 0.25s",
+          transition: "border-color 0.2s",
         }}
         onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent-border)")}
         onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")}
       >
         {/* Card header */}
-        <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--border)", background: "rgba(100,255,218,0.02)" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap" }}>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px", flexWrap: "wrap" }}>
-                <span style={{ fontFamily: "var(--font-serif)", fontSize: "18px", fontWeight: 300, color: "var(--text)" }}>{EXP.role}</span>
-                <span style={{ fontSize: "14px", color: "var(--accent)", fontWeight: 600 }}>@ {EXP.company}</span>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "12px", color: "var(--lo)" }}>{EXP.period}</span>
-                <span style={{
-                  fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em",
-                  color: "var(--accent)", background: "var(--accent-dim)",
-                  border: "1px solid var(--accent-border)", borderRadius: "99px",
-                  padding: "2px 8px",
-                }}>
-                  COMPLETE
-                </span>
-              </div>
+        <div style={{
+          padding: "20px 24px",
+          borderBottom: "1px solid var(--border)",
+          display: "flex", justifyContent: "space-between",
+          alignItems: "flex-start", flexWrap: "wrap", gap: "10px",
+        }}>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
+              <span style={{ fontFamily: "var(--font-serif)", fontWeight: 700, fontSize: "17px", color: "var(--text)" }}>
+                {EXP.role}
+              </span>
+              <span style={{ fontSize: "14px", color: "var(--accent)", fontWeight: 600 }}>
+                @ {EXP.company}
+              </span>
+              <span style={{
+                fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em",
+                color: "#4ade80", background: "rgba(74,222,128,0.08)",
+                border: "1px solid rgba(74,222,128,0.2)",
+                borderRadius: "3px", padding: "2px 8px",
+              }}>
+                COMPLETE
+              </span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "12px", color: "var(--lo)" }}>
+                {EXP.period}
+              </span>
+              <span style={{ fontSize: "12px", color: "var(--lo)" }}>
+                Project: <span style={{ color: "var(--accent)", fontWeight: 600 }}>{EXP.project}</span>
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Card body */}
+        {/* Body */}
         <div style={{ padding: "20px 24px" }}>
-          {/* Project label */}
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-            <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--lo)" }}>project</span>
-            <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "13px", color: "var(--accent)", fontWeight: 600 }}>
-              {EXP.project}
-            </span>
-          </div>
-
-          <p style={{ fontSize: "14px", color: "var(--dim)", lineHeight: 1.8, marginBottom: "20px" }}>
+          <p style={{ fontSize: "14px", color: "var(--dim)", lineHeight: 1.8, marginBottom: "18px" }}>
             {EXP.summary}
           </p>
 
-          {/* Bullets */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" }}>
+          <ul style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "18px", listStyle: "none", padding: 0 }}>
             {BULLETS.map((b, i) => (
-              <div key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                <span style={{ color: "var(--accent)", fontFamily: "SF Mono, Fira Code, monospace", fontSize: "12px", flexShrink: 0, marginTop: "3px" }}>▸</span>
-                <p style={{ fontSize: "13px", color: "var(--dim)", lineHeight: 1.8, fontWeight: 400 }}>{b}</p>
-              </div>
+              <li key={i} style={{ display: "flex", gap: "10px" }}>
+                <span style={{ color: "var(--accent)", flexShrink: 0, marginTop: "1px", fontSize: "14px" }}>›</span>
+                <span style={{ fontSize: "13px", color: "var(--dim)", lineHeight: 1.8 }}>{b}</span>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Tech */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-            {TECH.map((t) => (
-              <span key={t} style={{
-                fontFamily: "SF Mono, Fira Code, monospace",
-                fontSize: "11px", color: "var(--accent)",
-                background: "var(--accent-dim)",
-                border: "1px solid var(--accent-border)",
-                borderRadius: "4px", padding: "3px 10px",
-              }}>
-                {t}
-              </span>
-            ))}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
+            {TECH.map((t) => <span key={t} className="tech-pill">{t}</span>)}
           </div>
         </div>
       </div>

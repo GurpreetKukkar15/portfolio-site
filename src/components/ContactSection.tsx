@@ -34,11 +34,9 @@ export default function ContactSection() {
 
   return (
     <section id="contact">
-      {/* Section header */}
-      <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "40px" }}>
-        <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "13px", color: "var(--accent)", fontWeight: 400 }}>05.</span>
-        <h2 style={{ fontSize: "16px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text)" }}>Contact</h2>
-        <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
+      <div className="section-title">
+        <h2>Contact</h2>
+        <div className="rule-line" />
       </div>
 
       <p style={{ fontSize: "15px", color: "var(--dim)", lineHeight: 1.8, marginBottom: "32px", maxWidth: "480px" }}>

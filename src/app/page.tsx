@@ -18,16 +18,37 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen" style={{ maxWidth: "1280px", margin: "0 auto" }}>
-      <div className="lg:flex">
+    <div style={{ maxWidth: "1200px", margin: "0 auto", minHeight: "100vh" }}>
 
-        {/* ── Sticky sidebar (desktop only) ───── */}
-        <aside className="lg:sticky lg:top-0 lg:h-screen lg:w-[480px] lg:flex-shrink-0 lg:flex lg:flex-col lg:justify-between px-6 pt-16 pb-10 lg:px-16 lg:py-24">
+      {/* ── Desktop: side-by-side | Mobile: stacked ── */}
+      <div style={{ display: "flex" }}>
+
+        {/* LEFT – sticky sidebar */}
+        <aside style={{
+          position:  "sticky",
+          top:       0,
+          height:    "100vh",
+          width:     "45%",
+          minWidth:  "340px",
+          maxWidth:  "480px",
+          flexShrink: 0,
+          overflowY: "auto",
+          display:   "flex",
+          flexDirection: "column",
+          padding:   "clamp(40px, 6vh, 96px) clamp(24px, 4vw, 56px)",
+        }}>
           <Sidebar />
         </aside>
 
-        {/* ── Scrollable right column ──────────── */}
-        <main className="flex-1 px-6 pb-24 lg:px-16 lg:py-24 space-y-32">
+        {/* RIGHT – scrollable content */}
+        <main style={{
+          flex:    1,
+          minWidth: 0,
+          padding: "clamp(40px, 6vh, 96px) clamp(24px, 5vw, 72px)",
+          display: "flex",
+          flexDirection: "column",
+          gap:    "96px",
+        }}>
           <FadeIn><AboutSection /></FadeIn>
           <FadeIn><ExternshipSection /></FadeIn>
           <FadeIn><ProjectsSection /></FadeIn>
@@ -36,6 +57,20 @@ export default function Home() {
         </main>
 
       </div>
+
+      {/* Mobile layout override */}
+      <style>{`
+        @media (max-width: 1023px) {
+          div[style*="display: flex"] { flex-direction: column !important; }
+          aside {
+            position: relative !important;
+            height: auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
