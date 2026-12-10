@@ -74,6 +74,22 @@ export const PROJECTS: Project[] = [
     links:    {},
   },
   {
+    id:       "trojan-fork",
+    title:    "Trojan Fork",
+    tagline:  "Hackathon Meal Planner for USC Students — Team of Three",
+    metric:   "2,000-profile dataset · 39 tests · 0 rule violations · Published on Kaggle",
+    description: [
+      "Plans a student's meals for the day from live USC dining hall menus and walkable nearby restaurants. Allergy, diet, budget, and distance limits are enforced as hard filters in code — AI is used only to parse free-text requests and explain the final plan, never to decide.",
+      "Generated a synthetic dataset of 2,000 student profiles to stress-test the rule engine; every record was validated by an independent verifier program with zero rule violations, backed by 39 automated tests.",
+      "Dataset published on Kaggle under CC0.",
+    ],
+    tech:     ["Python", "Kaggle"],
+    status:   "archived",
+    featured: true,
+    year:     2026,
+    links:    {},
+  },
+  {
     id:       "doclens",
     title:    "DocLens",
     tagline:  "Multi-Document RAG System for Research Papers",
