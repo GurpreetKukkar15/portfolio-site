@@ -1,35 +1,19 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link           from "next/link";
+import { usePathname } from "next/navigation";
 import { PLAYER, NAV_LINKS } from "@/config/portfolio";
-
-const SECTION_IDS = ["about", "externship", "projects", "skills", "contact"];
 
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
-  const [active,   setActive]   = useState("");
   const [open,     setOpen]     = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      const offset = window.innerHeight * 0.35;
-      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SECTION_IDS[i]);
-        if (el && el.getBoundingClientRect().top <= offset) {
-          setActive(SECTION_IDS[i]);
-          return;
-        }
-      }
-      setActive("");
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
   }, []);
-
-  const go = (href: string) => {
-    setOpen(false);
-    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <nav style={{
@@ -41,7 +25,7 @@ export default function NavBar() {
       backgroundColor: scrolled ? "rgba(8,8,11,0.88)" : "transparent",
       backdropFilter:  scrolled ? "blur(16px)"         : "none",
       borderBottom:    scrolled ? "1px solid var(--border)" : "none",
-      transition:      "background 0.3s, border-color 0.3s, backdrop-filter 0.3s",
+      transition:      "background 0.3s, border-color 0.3s",
     }}>
       <div style={{
         maxWidth:       "900px",
@@ -53,48 +37,43 @@ export default function NavBar() {
         justifyContent: "space-between",
       }}>
 
-        {/* Name / logo */}
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        {/* Name / home link */}
+        <Link
+          href="/"
           style={{
-            fontSize:   "15px",
-            fontWeight: 600,
+            fontSize:      "15px",
+            fontWeight:    600,
             letterSpacing: "-0.01em",
-            color:      "var(--text)",
-            background: "none",
-            border:     "none",
-            cursor:     "pointer",
-            fontFamily: "var(--font-sans)",
+            color:         "var(--text)",
+            textDecoration: "none",
+            fontFamily:    "var(--font-sans)",
           }}
         >
           {PLAYER.name}
-        </button>
+        </Link>
 
         {/* Desktop nav */}
         <div className="desktop-nav" style={{ alignItems: "center", gap: "32px" }}>
           {NAV_LINKS.map((l) => {
-            const id       = l.href.replace("#", "");
-            const isActive = active === id;
+            const isActive = pathname === l.href;
             return (
-              <button
+              <Link
                 key={l.href}
-                onClick={() => go(l.href)}
+                href={l.href}
                 style={{
-                  fontSize:   "13px",
-                  fontWeight: isActive ? 600 : 400,
-                  color:      isActive ? "var(--text)" : "var(--lo)",
-                  background: "none",
-                  border:     "none",
-                  cursor:     "pointer",
-                  fontFamily: "var(--font-sans)",
+                  fontSize:      "13px",
+                  fontWeight:    isActive ? 600 : 400,
+                  color:         isActive ? "var(--text)" : "var(--lo)",
+                  textDecoration: "none",
+                  fontFamily:    "var(--font-sans)",
                   letterSpacing: "0.01em",
-                  transition: "color 0.2s",
+                  transition:    "color 0.2s",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = isActive ? "var(--text)" : "var(--lo)")}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text)")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = isActive ? "var(--text)" : "var(--lo)")}
               >
                 {l.label}
-              </button>
+              </Link>
             );
           })}
           <a
@@ -154,26 +133,23 @@ export default function NavBar() {
           padding:         "16px clamp(20px, 5vw, 56px) 24px",
         }}>
           {NAV_LINKS.map((l) => (
-            <button
+            <Link
               key={l.href}
-              onClick={() => go(l.href)}
+              href={l.href}
+              onClick={() => setOpen(false)}
               style={{
-                display:    "block",
-                width:      "100%",
-                textAlign:  "left",
-                fontSize:   "14px",
-                fontWeight: 400,
-                color:      "var(--dim)",
-                background: "none",
-                border:     "none",
+                display:      "block",
+                fontSize:     "14px",
+                fontWeight:   pathname === l.href ? 600 : 400,
+                color:        pathname === l.href ? "var(--text)" : "var(--dim)",
+                textDecoration: "none",
+                fontFamily:   "var(--font-sans)",
+                padding:      "12px 0",
                 borderBottom: "1px solid var(--border)",
-                cursor:     "pointer",
-                fontFamily: "var(--font-sans)",
-                padding:    "12px 0",
               }}
             >
               {l.label}
-            </button>
+            </Link>
           ))}
           <a
             href={PLAYER.resume}

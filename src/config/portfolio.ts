@@ -193,11 +193,52 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+// ---- BIO / ABOUT -------------------------------------------
+export const BIO = [
+  "MSCS student at USC Viterbi, graduating December 2026. Building backend and data systems in Python with PostgreSQL, with project work in concurrency control under concurrent load, high-performance parallel computing in C with OpenMP, and automated testing throughout.",
+  "Recent work: a transaction-safe bidding platform sustaining 1.9K req/s with 20/20 invariant-valid trials under 2M bid attempts; a parallel Monte Carlo pricer achieving 60.25× speedup at 64 threads with 0.94 efficiency on USC CARC.",
+  "Also building full-stack AI systems — DocLens brings multi-document RAG with page-level citations to 70+ PDFs; Aura won a prize at LA Tech Week for real-time AR captions on visionOS, running entirely on-device.",
+];
+
+export interface EducationEntry {
+  degree:  string;
+  school:  string;
+  gpa:     string;
+  period:  string;
+  courses: string[];
+}
+
+export const EDUCATION_DATA: EducationEntry[] = [
+  {
+    degree:  "MS Computer Science",
+    school:  "University of Southern California (USC Viterbi)",
+    gpa:     "GPA 3.56 / 4.0",
+    period:  "Jan 2025 – Dec 2026",
+    courses: ["Database Systems", "Security Systems", "Scientific Computing & Visualization", "Machine Learning for Data Science", "Analysis of Algorithms", "Information Retrieval", "AR / VR / MR"],
+  },
+  {
+    degree:  "BE Computer Engineering",
+    school:  "Savitribai Phule Pune University",
+    gpa:     "CGPA 8.74 / 10",
+    period:  "Aug 2019 – Jul 2023",
+    courses: ["Operating Systems", "Computer Networks", "Data Structures & Algorithms"],
+  },
+];
+
+export interface AchievementEntry {
+  award:  string;
+  detail: string;
+}
+
+export const ACHIEVEMENTS: AchievementEntry[] = [
+  { award: "Lovable Hackathon",       detail: "2nd Place, Software Engineering" },
+  { award: "LA Tech Week Hackathon",  detail: "Prize Winner" },
+  { award: "SoLA Robotics, Sola Con", detail: "Jan 2025" },
+];
+
 // ---- NAV ----------------------------------------------------
 export const NAV_LINKS = [
-  { label: "About",      href: "#about"       },
-  { label: "Experience", href: "#externship"  },
-  { label: "Projects",   href: "#projects"    },
-  { label: "Skills",     href: "#skills"      },
-  { label: "Contact",    href: "#contact"     },
+  { label: "Projects",   href: "/projects"   },
+  { label: "Experience", href: "/experience" },
+  { label: "About",      href: "/about"      },
 ];
