@@ -3,30 +3,21 @@
 // ============================================================
 
 export const PLAYER = {
-  name:       "Gurpreet Kukkar",
-  handle:     "GurpreetKukkar15",
-  title:      "MS Computer Science, USC (Jan 2025 – Dec 2026)",
-  class:      "Software Engineer",
-  level:      4,           // years of experience
-  xp:         8750,
-  maxXp:      10000,
-  location:   "Los Angeles, CA",
-  available:  true,        // set false to hide "Open to Work" badge
-  bio: "MSCS student at USC, graduating Dec 2026. Focused on full-stack AI systems, ML, and XR.",
-  email:      "Kukkar@usc.edu",
-  resume:     "/Gurpreet_Kukkar_Resume.pdf",
+  name:      "Gurpreet Kukkar",
+  handle:    "GurpreetKukkar15",
+  title:     "MS Computer Science, USC (Jan 2025 – Dec 2026)",
+  class:     "Software Engineer",
+  location:  "Los Angeles, CA",
+  available: true,
+  bio:       "MSCS at USC, graduating Dec 2026. Backend, ML, and systems.",
+  email:     "Gurpreetkukkar715@gmail.com",
+  phone:     "(213) 245-8329",
+  resume:    "/Gurpreet_Kukkar_Resume.pdf",
   github: {
     primary:   { url: "https://github.com/GurpreetKukkar15", label: "GitHub — Main" },
     secondary: { url: "https://github.com/GurpreetKukkar",   label: "GitHub — Archive" },
   },
-  linkedin:   "https://linkedin.com/in/gurpreetkukkar15",
-  stats: {
-    INT: 95,  // Intelligence
-    CRE: 88,  // Creativity
-    END: 90,  // Endurance
-    TW:  85,  // Teamwork
-    SPD: 82,  // Speed (shipping things fast)
-  },
+  linkedin: "https://linkedin.com/in/gurpreetkukkar15",
 };
 
 // ---- PROJECTS -----------------------------------------------
@@ -36,6 +27,7 @@ export interface Project {
   id:          string;
   title:       string;
   tagline:     string;
+  metric?:     string;        // headline achievement shown prominently
   description: string[];
   tech:        string[];
   status:      ProjectStatus;
@@ -46,160 +38,150 @@ export interface Project {
     github?: string;
     demo?:   string;
   };
-  color: "green" | "pink" | "cyan" | "yellow";
 }
 
 export const PROJECTS: Project[] = [
-  // Order: DocLens, Aura, AlgoVault, Waste Classifier, CLIP Search, Drowsiness, CollabRec
   {
-    id:          "doclens",
-    title:       "DocLens",
-    tagline:     "Multi-Document RAG System",
+    id:       "bidding",
+    title:    "Transaction-Safe Bidding Platform",
+    tagline:  "PostgreSQL Concurrency Control Under Concurrent Load",
+    metric:   "1.9K req/s · 2M bids · 20/20 invariant-valid trials",
     description: [
-      "Enables researchers to query 70+ PDFs simultaneously, returning per-document answers with page-level citations and cross-document theme synthesis via a React frontend.",
-      "RAG pipeline: Gemini embeddings in Qdrant with per-document filtered vector search and two-stage LLM generation via Groq/Llama 3.3 70B for individual and synthesized responses.",
-      "Robust PDF ingestion with OCR fallback, word-level chunking, and rate-limit retry logic — 19 unit and integration tests ensuring production reliability.",
+      "PostgreSQL auction backend with three transaction strategies: unsafe read-check-write, pessimistic row locking with SELECT … FOR UPDATE, and optimistic version-based concurrency control — each with bounded retries and lock timeouts.",
+      "Benchmarked 2M bid attempts across 20 randomized 32-client trials; optimistic control reached ~1.9K req/s, cutting p95 latency from 30 ms to 24 ms with 20/20 invariant-valid trials and a 63-test suite covering rollback atomicity, deduplication, and lock timeouts.",
+      "Versioned WebSocket notifications, UUID-based accepted-request deduplication, and an independent post-workload invariant checker running against each trial.",
     ],
-    tech:        ["Python", "FastAPI", "React", "Qdrant", "Google Gemini", "Groq"],
-    status:      "live",
-    featured:    true,
-    year:        2024,
-    links:       { live: "https://doc-lens.vercel.app", github: "https://github.com/GurpreetKukkar15/DocLens" },
-    color:       "cyan",
+    tech:     ["Python", "FastAPI", "PostgreSQL", "Psycopg", "WebSockets", "Docker", "pytest"],
+    status:   "archived",
+    featured: true,
+    year:     2026,
+    links:    {},
   },
   {
-    id:          "aura",
-    title:       "Aura",
-    tagline:     "Live Caption & Sound Awareness for Vision Pro — 2× Prize Winner",
+    id:       "parallel-mc",
+    title:    "Parallel Monte Carlo Option Pricing",
+    tagline:  "High-Performance C + OpenMP on USC CARC HPC",
+    metric:   "60.25× speedup · 0.94 efficiency · 216-case identity test",
     description: [
-      "Won 2nd Place in the Software Engineering category at the Lovable Hackathon and a prize at LA Tech Week — visionOS accessibility app for the hard of hearing.",
+      "Monte Carlo European option pricer in C, validated against Black-Scholes — call 10.4506, put 5.5735, put-call parity exact. Premiums within 3 standard errors across 20 seeds; fitted convergence slope −0.501 vs theoretical −0.5.",
+      "Parallelized with OpenMP using per-block seeds and fixed-order reduction: output is bit-identical at any thread count. 60.25× speedup at 64 threads on a USC CARC AMD EPYC 7513 node with 0.94 efficiency (Amdahl serial fraction ~0.0008).",
+      "216-case serial-vs-parallel identity test (6 path counts × 3 seeds × 4 thread counts × 3 schedules). Convergence study over 100 seeds, 9 path counts up to 10M paths, all 18 configurations match.",
+    ],
+    tech:     ["C", "OpenMP", "Make", "Bash", "Python", "USC CARC HPC"],
+    status:   "archived",
+    featured: true,
+    year:     2026,
+    links:    {},
+  },
+  {
+    id:       "doclens",
+    title:    "DocLens",
+    tagline:  "Multi-Document RAG System for Research Papers",
+    metric:   "70+ PDFs · Page-level citations · Live",
+    description: [
+      "Query 70+ PDFs simultaneously with per-document answers, page-level citations, and cross-document theme synthesis via a React frontend and two-stage LLM generation.",
+      "RAG pipeline: Gemini embeddings in Qdrant with per-document filtered vector search and Groq/Llama 3.3 70B for individual and synthesized responses. OCR fallback, word-level chunking, and rate-limit retry logic.",
+      "19 unit and integration tests ensuring production reliability. Public demo live.",
+    ],
+    tech:     ["Python", "FastAPI", "React", "Qdrant", "Google Gemini", "Groq", "Docker"],
+    status:   "live",
+    featured: true,
+    year:     2024,
+    links:    { live: "https://doc-lens.vercel.app", github: "https://github.com/GurpreetKukkar15/DocLens" },
+  },
+  {
+    id:       "aura",
+    title:    "Aura",
+    tagline:  "Live AR Captions & Sound Awareness — visionOS",
+    metric:   "2× Prize Winner · LA Tech Week",
+    description: [
+      "2nd Place, Software Engineering, Lovable Hackathon · Prize at LA Tech Week. visionOS accessibility app for the hard of hearing.",
       "Real-time AR captions and environmental sound alerts (sirens, doorbells, horns) across 7 languages with custom utterance segmentation, pause-gap detection, and multi-language hot-switching.",
-      "Spatial AR interface with billboard-tracked 3D panels that follow the user's gaze using smooth lerp positioning in RealityKit, running entirely on-device.",
+      "Spatial AR interface with billboard-tracked 3D panels following the user's gaze via smooth lerp positioning in RealityKit — running entirely on-device.",
     ],
-    tech:        ["Swift", "SwiftUI", "RealityKit", "AVFoundation"],
-    status:      "live",
-    featured:    true,
-    year:        2024,
-    links:       { demo: "https://www.youtube.com/clip/UgkxpRDpwatHZPRf5Oyjow0mAWBwYbVKn7rI" },
-    color:       "pink",
+    tech:     ["Swift", "SwiftUI", "RealityKit", "AVFoundation", "visionOS"],
+    status:   "live",
+    featured: true,
+    year:     2024,
+    links:    { demo: "https://www.youtube.com/clip/UgkxpRDpwatHZPRf5Oyjow0mAWBwYbVKn7rI" },
   },
   {
-    id:          "algovault",
-    title:       "AlgoVault",
-    tagline:     "LeetCode Tracker with Spaced Repetition",
+    id:       "algovault",
+    title:    "AlgoVault",
+    tagline:  "LeetCode Tracker with Spaced Repetition + AI",
+    metric:   "SM-2 scheduling · AI pattern detection · Live",
     description: [
-      "Full-stack app that helps users retain LeetCode solutions through SM-2 spaced repetition, scheduling reviews from 1 day to 6+ weeks based on self-rated recall.",
+      "Full-stack app for retaining LeetCode solutions via SM-2 spaced repetition, scheduling reviews from 1 day to 6+ weeks based on self-rated recall.",
       "AI-powered pattern detection (Groq/Llama 3.1) suggests algorithmic approaches — Sliding Window, Two Pointers, etc. — from a problem title, with one-click flashcard creation.",
       "Paginated search/filter, difficulty analytics with breakdown charts, and JWT authentication with ownership-scoped CRUD.",
     ],
-    tech:        ["React", "Node.js", "Express", "MongoDB", "JWT", "Groq"],
-    status:      "live",
-    featured:    true,
-    year:        2024,
-    links:       { live: "https://algo-vault-pi.vercel.app", github: "https://github.com/GurpreetKukkar15/AlgoVault" },
-    color:       "green",
+    tech:     ["React", "Node.js", "Express", "MongoDB", "JWT", "Groq"],
+    status:   "live",
+    featured: true,
+    year:     2024,
+    links:    { live: "https://algo-vault-pi.vercel.app", github: "https://github.com/GurpreetKukkar15/AlgoVault" },
   },
   {
-    id:          "waste-classify",
-    title:       "Waste Classifier",
-    tagline:     "Transfer Learning for 9-Class Waste Classification",
-    description: [
-      "Benchmarked 4 CNN architectures (ResNet50, ResNet101, EfficientNetB0, VGG16) as frozen feature extractors for 9-class waste classification on the RealWaste dataset.",
-      "Best result: ResNet101 at 78.8% test accuracy and 0.976 macro AUC — with custom augmentation, BatchNorm, Dropout, L2 regularization, and LR scheduling over 100 epochs.",
-    ],
-    tech:        ["Python", "TensorFlow/Keras", "OpenCV", "scikit-learn"],
-    status:      "archived",
-    featured:    true,
-    year:        2024,
-    links:       {},
-    color:       "yellow",
-  },
-  {
-    id:          "clip-search",
-    title:       "CLIP Image Search",
-    tagline:     "Multi-Modal Semantic Search Engine",
+    id:       "clip-search",
+    title:    "CLIP Image Search",
+    tagline:  "Multi-Modal Semantic Search Engine",
+    metric:   "5K images · Sub-second retrieval",
     description: [
       "Natural language queries retrieve visually similar images from COCO 2017 via joint CLIP embeddings stored in ChromaDB.",
-      "FastAPI backend with sub-second retrieval across 5,000 indexed images — includes evaluation harness and REST API with web frontend.",
+      "FastAPI backend with sub-second retrieval across 5,000 indexed images — evaluation harness and REST API with web frontend.",
     ],
-    tech:        ["Python", "FastAPI", "OpenAI CLIP", "ChromaDB", "PyTorch"],
-    status:      "rebuilding",
-    featured:    true,
-    year:        2024,
-    links:       { github: "https://github.com/GurpreetKukkar15/Multi-modal-Search-Engine-Using-CLIP" },
-    color:       "yellow",
+    tech:     ["Python", "FastAPI", "OpenAI CLIP", "ChromaDB", "PyTorch"],
+    status:   "rebuilding",
+    featured: true,
+    year:     2024,
+    links:    { github: "https://github.com/GurpreetKukkar15/Multi-modal-Search-Engine-Using-CLIP" },
   },
   {
-    id:          "drowsiness",
-    title:       "Drowsiness Detection",
-    tagline:     "Real-Time Driver Alertness Monitoring",
+    id:       "drowsiness",
+    title:    "Drowsiness Detection",
+    tagline:  "Real-Time Driver Alertness via CNN",
     description: [
       "2D CNN trained on 7,000 eye images to classify open/closed state in real time using OpenCV and Viola-Jones face/eye detection.",
-      "Detects drowsiness by tracking eye-state ratio over consecutive frames with a configurable alert threshold — designed for on-device vehicle dashboard integration.",
+      "Detects drowsiness by tracking eye-state ratio over consecutive frames with a configurable alert threshold.",
     ],
-    tech:        ["Python", "TensorFlow/Keras", "OpenCV"],
-    status:      "archived",
-    featured:    true,
-    year:        2023,
-    links:       { github: "https://github.com/GurpreetKukkar/Real-time-Drowsiness-Detection" },
-    color:       "pink",
-  },
-  {
-    id:          "recsys",
-    title:       "CollabRec",
-    tagline:     "Book Recommendation via Collaborative Filtering",
-    description: [
-      "Matrix-factorization collaborative filtering on real-world book rating datasets, benchmarking user-based, item-based, and SVD approaches.",
-      "Currently being rebuilt with a cleaner REST API and React frontend for interactive recommendations.",
-    ],
-    tech:        ["Python", "scikit-learn", "Pandas", "NumPy"],
-    status:      "rebuilding",
-    featured:    true,
-    year:        2024,
-    links:       {},
-    color:       "pink",
+    tech:     ["Python", "TensorFlow/Keras", "OpenCV"],
+    status:   "archived",
+    featured: false,
+    year:     2023,
+    links:    { github: "https://github.com/GurpreetKukkar/Real-time-Drowsiness-Detection" },
   },
 ];
 
 // ---- SKILLS -------------------------------------------------
-export interface Skill {
-  name:     string;
-  xp:       number;   // 0–100
+export interface SkillGroup {
   category: string;
+  skills:   string[];
 }
 
-export const SKILLS: Skill[] = [
-  // Languages
-  { name: "Python",          xp: 95, category: "Languages" },
-  { name: "JavaScript / TS", xp: 90, category: "Languages" },
-  { name: "Swift",           xp: 75, category: "Languages" },
-  { name: "C",               xp: 70, category: "Languages" },
-  { name: "SQL",             xp: 75, category: "Languages" },
-  // Frameworks
-  { name: "React",           xp: 90, category: "Frameworks" },
-  { name: "Node.js/Express", xp: 85, category: "Frameworks" },
-  { name: "FastAPI",         xp: 85, category: "Frameworks" },
-  { name: "SwiftUI",         xp: 75, category: "Frameworks" },
-  { name: "TensorFlow/Keras",xp: 75, category: "Frameworks" },
-  // Databases & Tools
-  { name: "MongoDB",         xp: 82, category: "Databases & Tools" },
-  { name: "Qdrant",          xp: 78, category: "Databases & Tools" },
-  { name: "Git",             xp: 92, category: "Databases & Tools" },
-  { name: "Docker",          xp: 72, category: "Databases & Tools" },
-  { name: "Vercel/Render",   xp: 85, category: "Databases & Tools" },
-  // AI / ML
-  { name: "RAG Pipelines",   xp: 88, category: "AI / ML" },
-  { name: "OpenAI CLIP",     xp: 80, category: "AI / ML" },
-  { name: "LLM APIs",        xp: 88, category: "AI / ML" },
-  { name: "OpenCV",          xp: 75, category: "AI / ML" },
-  { name: "RealityKit / XR", xp: 72, category: "AI / ML" },
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    category: "Languages",
+    skills:   ["Python", "C", "JavaScript / TypeScript", "SQL", "Swift"],
+  },
+  {
+    category: "Frameworks & Libraries",
+    skills:   ["FastAPI", "React", "Node.js / Express", "scikit-learn", "TensorFlow / Keras", "SwiftUI"],
+  },
+  {
+    category: "Databases",
+    skills:   ["PostgreSQL", "MongoDB", "Qdrant", "SQLite"],
+  },
+  {
+    category: "Systems & Tools",
+    skills:   ["Docker", "OpenMP", "Git", "Unix / Linux", "pytest", "REST APIs", "WebSockets", "DVC", "Make", "JWT"],
+  },
 ];
 
 // ---- NAV ----------------------------------------------------
 export const NAV_LINKS = [
-  { label: "ABOUT",      href: "#about"       },
-  { label: "EXTERN",     href: "#externship"  },
-  { label: "QUESTS",     href: "#projects"    },
-  { label: "SKILLS",     href: "#skills"      },
-  { label: "CONTACT",    href: "#contact"     },
+  { label: "About",      href: "#about"       },
+  { label: "Experience", href: "#externship"  },
+  { label: "Projects",   href: "#projects"    },
+  { label: "Skills",     href: "#skills"      },
+  { label: "Contact",    href: "#contact"     },
 ];

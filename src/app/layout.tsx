@@ -19,12 +19,12 @@ const sans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title:       `${PLAYER.name} | Portfolio`,
-  description: "MS Computer Science at USC. Full-Stack AI Engineer — DocLens, AlgoVault, Aura.",
-  keywords:    ["Gurpreet Kukkar", "Software Engineer", "USC", "AI", "ML", "visionOS", "RAG"],
+  title:       `${PLAYER.name} | Software Engineer`,
+  description: "MS CS at USC Viterbi (Dec 2026). Backend & AI engineer — PostgreSQL concurrency, C/OpenMP HPC, full-stack AI pipelines. Open to Summer 2026 internships.",
+  keywords:    ["Gurpreet Kukkar", "Software Engineer", "USC", "Backend", "AI", "ML", "HPC", "PostgreSQL", "OpenMP", "RAG"],
   openGraph: {
-    title:       `${PLAYER.name} | Portfolio`,
-    description: "MS CS at USC. Full-Stack & AI Engineer.",
+    title:       `${PLAYER.name} | Software Engineer`,
+    description: "MSCS at USC. Backend, ML, and systems engineer.",
     type:        "website",
   },
 };

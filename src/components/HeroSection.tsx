@@ -2,6 +2,30 @@
 import { useEffect, useState } from "react";
 import { PLAYER } from "@/config/portfolio";
 
+const STATS = [
+  {
+    label: "Location",
+    primary: "Los Angeles, CA",
+  },
+  {
+    label: "Graduate",
+    primary: "MS Computer Science",
+    secondary: "USC Viterbi · GPA 3.56 / 4.0",
+    tertiary:  "Jan 2025 – Dec 2026",
+  },
+  {
+    label: "Undergraduate",
+    primary: "BE Computer Engineering",
+    secondary: "Pune University · CGPA 8.74 / 10",
+    tertiary:  "Aug 2019 – Jul 2023",
+  },
+  {
+    label: "Status",
+    primary: "Open to Internships",
+    secondary: "F-1 · CPT / OPT eligible",
+  },
+];
+
 export default function HeroSection() {
   const [vis, setVis] = useState(false);
   useEffect(() => { setTimeout(() => setVis(true), 80); }, []);
@@ -9,39 +33,59 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex flex-col px-6 sm:px-12 max-w-5xl mx-auto pt-28 pb-16"
+      className="relative min-h-screen flex flex-col px-6 sm:px-12 max-w-5xl mx-auto pt-28 pb-16"
       style={{ opacity: vis ? 1 : 0, transition: "opacity 0.7s ease" }}
     >
-      <div className="flex-1 flex flex-col justify-center">
+      {/* Subtle glow */}
+      <div className="hero-glow" />
+
+      <div className="relative flex-1 flex flex-col justify-center">
 
         {/* Availability badge */}
         {PLAYER.available && (
-          <div className="inline-flex items-center gap-2.5 mb-10 self-start"
+          <div
+            className="inline-flex items-center gap-2 mb-10 self-start"
             style={{
-              padding: "6px 16px",
-              border: "1px solid rgba(0,0,0,0.08)",
+              padding: "5px 14px",
+              border: "1px solid var(--accent-border)",
               borderRadius: "99px",
-              background: "rgba(0,0,0,0.02)",
+              background: "var(--accent-dim)",
+            }}
+          >
+            <span style={{
+              width: "6px", height: "6px", borderRadius: "50%",
+              background: "var(--accent)", flexShrink: 0, display: "inline-block",
+            }} />
+            <span style={{
+              fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em",
+              textTransform: "uppercase", color: "var(--accent)",
+              fontFamily: "var(--font-sans)",
             }}>
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--accent)", flexShrink: 0, display: "inline-block" }} />
-            <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", fontFamily: "var(--font-sans)" }}>
               Available for opportunities
             </span>
           </div>
         )}
 
         {/* Name */}
-        <h1 className="heading mb-2" style={{ letterSpacing: "-0.03em" }}>{PLAYER.name}</h1>
+        <h1 className="heading mb-2">{PLAYER.name}</h1>
 
         {/* Role */}
-        <p className="serif-italic mb-5" style={{ fontSize: "clamp(17px, 2.2vw, 20px)", color: "#888", fontWeight: 400 }}>
-          {PLAYER.class} — Full-Stack &amp; AI Engineer
+        <p
+          className="serif-italic mb-6"
+          style={{ fontSize: "clamp(17px, 2.2vw, 21px)", color: "var(--dim)", fontWeight: 400 }}
+        >
+          Software Engineer — Backend · Systems · AI/ML
         </p>
 
         {/* Bio */}
-        <p className="mb-10 max-w-lg" style={{ color: "#666", fontWeight: 400, fontSize: "16px", lineHeight: 1.6 }}>
-          MSCS student at USC, graduating Dec 2026. Skilled in full-stack development, AI/ML, and XR —
-          with projects in RAG pipelines, LLM integration, and visionOS. Open to Summer 2026 SDE/ML internships.
+        <p
+          className="mb-10 max-w-xl"
+          style={{ color: "var(--dim)", fontWeight: 400, fontSize: "16px", lineHeight: 1.75 }}
+        >
+          MSCS student at USC Viterbi, graduating Dec 2026. Building backend and
+          data systems in Python with PostgreSQL, with deep work in concurrency
+          control, high-performance parallel computing in C with OpenMP, full-stack
+          AI pipelines, and rigorous automated testing.
         </p>
 
         {/* CTAs */}
@@ -50,43 +94,45 @@ export default function HeroSection() {
             className="btn"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
-            View work
+            View Work
           </button>
           <button
             className="btn-ghost"
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
           >
-            Get in touch
+            Get in Touch
           </button>
         </div>
       </div>
 
       {/* Stats bar */}
-      <div className="mt-16 pt-10" style={{ borderTop: "1px solid rgba(0,0,0,0.06)" }}>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-          <div>
-            <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#AAA", marginBottom: "6px" }}>Location</div>
-            <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)" }}>{PLAYER.location}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#AAA", marginBottom: "6px" }}>Graduate</div>
-            <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)" }}>MS Computer Science</div>
-            <div style={{ fontSize: "13px", fontWeight: 400, color: "#999" }}>University of Southern California</div>
-            <div style={{ fontSize: "13px", fontWeight: 400, color: "#999" }}>Jan 2025 – Dec 2026</div>
-          </div>
-          <div>
-            <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#AAA", marginBottom: "6px" }}>Undergraduate</div>
-            <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)" }}>BE Computer Engineering</div>
-            <div style={{ fontSize: "13px", fontWeight: 400, color: "#999" }}>Pune University</div>
-            <div style={{ fontSize: "13px", fontWeight: 400, color: "#999" }}>Aug 2019 – Jul 2023</div>
-          </div>
-          <div>
-            <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#AAA", marginBottom: "6px" }}>Status</div>
-            <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)" }}>
-              {PLAYER.available ? "Open to work" : "Engaged"}
+      <div
+        className="relative mt-16 pt-10 grid grid-cols-2 sm:grid-cols-4 gap-8"
+        style={{ borderTop: "1px solid var(--border)" }}
+      >
+        {STATS.map((s) => (
+          <div key={s.label}>
+            <div style={{
+              fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em",
+              textTransform: "uppercase", color: "var(--lo)", marginBottom: "6px",
+            }}>
+              {s.label}
             </div>
+            <div style={{ fontSize: "14px", fontWeight: 500, color: "var(--text)" }}>
+              {s.primary}
+            </div>
+            {s.secondary && (
+              <div style={{ fontSize: "12px", fontWeight: 400, color: "var(--lo)", marginTop: "2px" }}>
+                {s.secondary}
+              </div>
+            )}
+            {s.tertiary && (
+              <div style={{ fontSize: "12px", fontWeight: 400, color: "var(--lo)" }}>
+                {s.tertiary}
+              </div>
+            )}
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );

@@ -21,10 +21,9 @@ export default function NavBar() {
     <nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
-        backgroundColor: scrolled ? "rgba(250,250,248,0.88)" : "transparent",
-        backdropFilter:   scrolled ? "blur(12px)" : "none",
-        border:           "none",
-        outline:          "none",
+        backgroundColor: scrolled ? "rgba(9,9,11,0.90)" : "transparent",
+        backdropFilter:   scrolled ? "blur(16px)"        : "none",
+        borderBottom:     scrolled ? "1px solid var(--border)" : "none",
       }}
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-12 py-5 flex items-center justify-between">
@@ -32,12 +31,12 @@ export default function NavBar() {
         <button
           onClick={() => go("#hero")}
           className="serif"
-          style={{ fontSize: "18px", color: "var(--text)", letterSpacing: "-0.02em" }}
+          style={{ fontSize: "17px", color: "var(--text)", letterSpacing: "-0.02em" }}
         >
           {PLAYER.name}
         </button>
 
-        <div className="hidden sm:flex items-center gap-10">
+        <div className="hidden sm:flex items-center gap-8">
           {NAV_LINKS.map((l) => (
             <button
               key={l.href}
@@ -45,11 +44,10 @@ export default function NavBar() {
               style={{
                 fontSize: "13px",
                 fontWeight: 500,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase" as const,
+                letterSpacing: "0.02em",
                 color: "var(--lo)",
                 cursor: "pointer",
-                transition: "color 0.3s",
+                transition: "color 0.25s",
                 background: "none",
                 border: "none",
                 fontFamily: "var(--font-sans)",
@@ -66,19 +64,27 @@ export default function NavBar() {
             style={{
               fontSize: "13px",
               fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase" as const,
-              background: "var(--text)",
-              color: "var(--bg)",
-              padding: "10px 24px",
-              borderRadius: "6px",
+              letterSpacing: "0.04em",
+              background: "var(--card)",
+              color: "var(--dim)",
+              border: "1px solid var(--border)",
+              padding: "8px 20px",
+              borderRadius: "7px",
               textDecoration: "none",
-              transition: "all 0.3s",
-              whiteSpace: "nowrap" as const,
+              transition: "all 0.25s",
+              whiteSpace: "nowrap",
               display: "inline-block",
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#333"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--text)"; }}
+            onMouseEnter={(e) => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.borderColor = "var(--border-hi)";
+              el.style.color = "var(--text)";
+            }}
+            onMouseLeave={(e) => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.borderColor = "var(--border)";
+              el.style.color = "var(--dim)";
+            }}
           >
             Resume
           </a>
@@ -87,7 +93,12 @@ export default function NavBar() {
         <button
           className="sm:hidden"
           onClick={() => setOpen(!open)}
-          style={{ fontSize: "13px", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase" as const, cursor: "pointer", background: "none", border: "none", color: "var(--lo)", fontFamily: "var(--font-sans)" }}
+          style={{
+            fontSize: "13px", fontWeight: 500, letterSpacing: "0.08em",
+            textTransform: "uppercase", cursor: "pointer",
+            background: "none", border: "none",
+            color: "var(--lo)", fontFamily: "var(--font-sans)",
+          }}
         >
           {open ? "Close" : "Menu"}
         </button>
@@ -96,14 +107,18 @@ export default function NavBar() {
       {open && (
         <div
           className="sm:hidden px-6 py-6 space-y-5"
-          style={{ backgroundColor: "rgba(250,250,248,0.98)", borderTop: "1px solid rgba(0,0,0,0.06)" }}
+          style={{ backgroundColor: "rgba(9,9,11,0.98)", borderTop: "1px solid var(--border)" }}
         >
           {NAV_LINKS.map((l) => (
             <button
               key={l.href}
               onClick={() => go(l.href)}
               className="block w-full text-left"
-              style={{ fontSize: "13px", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--lo)", cursor: "pointer", background: "none", border: "none", fontFamily: "var(--font-sans)", padding: "4px 0" }}
+              style={{
+                fontSize: "14px", fontWeight: 500, color: "var(--dim)",
+                cursor: "pointer", background: "none", border: "none",
+                fontFamily: "var(--font-sans)", padding: "4px 0",
+              }}
             >
               {l.label}
             </button>
@@ -111,7 +126,13 @@ export default function NavBar() {
           <a
             href={PLAYER.resume}
             download
-            style={{ display: "inline-block", fontSize: "13px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, background: "var(--text)", color: "var(--bg)", padding: "10px 24px", borderRadius: "6px", textDecoration: "none", marginTop: "8px" }}
+            style={{
+              display: "inline-block", fontSize: "13px", fontWeight: 600,
+              background: "var(--card)", color: "var(--dim)",
+              border: "1px solid var(--border)",
+              padding: "10px 24px", borderRadius: "7px",
+              textDecoration: "none", marginTop: "8px",
+            }}
           >
             Resume
           </a>
