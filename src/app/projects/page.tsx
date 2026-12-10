@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       }}>
 
         {/* Page intro */}
-        <div style={{ paddingTop: "clamp(40px, 6vh, 72px)", marginBottom: "72px" }}>
+        <div style={{ paddingTop: "clamp(40px, 6vh, 72px)", marginBottom: "52px" }}>
           <h1 style={{
             fontFamily:    "var(--font-sans)",
             fontSize:      "clamp(32px, 5vw, 48px)",
@@ -27,8 +27,9 @@ export default function ProjectsPage() {
           }}>
             Projects
           </h1>
-          <p style={{ fontSize: "15px", color: "var(--dim)", maxWidth: "480px", lineHeight: 1.7 }}>
-            Backend systems, AI pipelines, full-stack apps, and research tools.
+          <p style={{ fontSize: "15px", color: "var(--dim)", maxWidth: "520px", lineHeight: 1.7 }}>
+            Concurrency research, HPC benchmarks, AI document pipelines, multimodal search, and
+            hackathon builds — each with working code and real numbers.
           </p>
         </div>
 

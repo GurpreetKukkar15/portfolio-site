@@ -20,14 +20,14 @@ export default function HeroSection() {
       {/* Available badge */}
       {PLAYER.available && (
         <div style={{
-          display:     "inline-flex",
-          alignItems:  "center",
-          gap:         "8px",
+          display:      "inline-flex",
+          alignItems:   "center",
+          gap:          "8px",
           marginBottom: "32px",
-          padding:     "5px 14px",
-          border:      "1px solid var(--border-hi)",
+          padding:      "5px 14px",
+          border:       "1px solid var(--border-hi)",
           borderRadius: "99px",
-          background:  "rgba(255,255,255,0.03)",
+          background:   "rgba(255,255,255,0.03)",
         }}>
           <span style={{
             width:        "7px",
@@ -38,6 +38,7 @@ export default function HeroSection() {
             flexShrink:   0,
           }} />
           <span style={{
+            fontFamily:    "var(--font-mono)",
             fontSize:      "11px",
             fontWeight:    500,
             letterSpacing: "0.08em",
@@ -57,36 +58,43 @@ export default function HeroSection() {
         letterSpacing: "-0.025em",
         lineHeight:    1.08,
         color:         "var(--text)",
-        marginBottom:  "16px",
+        marginBottom:  "12px",
       }}>
         Gurpreet Kukkar.
       </h1>
 
-      {/* Role */}
-      <h2 style={{
-        fontSize:      "clamp(20px, 3vw, 30px)",
-        fontWeight:    400,
+      {/* Role line */}
+      <p style={{
+        fontFamily:    "var(--font-mono)",
+        fontSize:      "13px",
         color:         "var(--lo)",
-        letterSpacing: "-0.01em",
-        lineHeight:    1.3,
+        letterSpacing: "0.01em",
         marginBottom:  "28px",
       }}>
-        Software Engineer, MS CS at USC.
-      </h2>
+        Software Engineer &nbsp;·&nbsp; MS CS at USC &nbsp;·&nbsp; Dec 2026
+      </p>
 
-      {/* Bio */}
+      {/* Bio — leads with accomplishments, not buzzwords */}
       <p style={{
         fontSize:     "16px",
         color:        "var(--dim)",
         lineHeight:   1.8,
         maxWidth:     "540px",
+        marginBottom: "16px",
+      }}>
+        I build data-intensive systems and ship AI products. Recent work: a PostgreSQL auction
+        platform handling 2M bids at 1.9K&nbsp;req/s, a 60× parallel Monte Carlo pricer on
+        USC&apos;s HPC cluster, and an on-device AR accessibility app that{" "}
+        <span style={{ color: "var(--text)" }}>won a prize at LA Tech Week</span>.
+      </p>
+      <p style={{
+        fontFamily:   "var(--font-mono)",
+        fontSize:     "12px",
+        color:        "var(--lo)",
+        lineHeight:   1.7,
         marginBottom: "40px",
       }}>
-        Building backend systems, concurrent pipelines, and full-stack AI
-        applications. Graduating December&nbsp;2026.{" "}
-        <span style={{ color: "var(--text)", fontWeight: 500 }}>
-          Open to Summer 2026 internships — F-1 · CPT / OPT eligible.
-        </span>
+        Seeking Summer 2026 SDE / ML internships &nbsp;·&nbsp; F-1 · CPT / OPT eligible
       </p>
 
       {/* Social icons + Resume */}
@@ -137,6 +145,7 @@ export default function HeroSection() {
           href={PLAYER.resume}
           download
           style={{
+            fontFamily:    "var(--font-mono)",
             fontSize:      "12px",
             fontWeight:    500,
             letterSpacing: "0.05em",

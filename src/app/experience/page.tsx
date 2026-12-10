@@ -17,7 +17,7 @@ export default function ExperiencePage() {
       }}>
 
         {/* Page intro */}
-        <div style={{ paddingTop: "clamp(40px, 6vh, 72px)", marginBottom: "72px" }}>
+        <div style={{ paddingTop: "clamp(40px, 6vh, 72px)", marginBottom: "52px" }}>
           <h1 style={{
             fontFamily:    "var(--font-sans)",
             fontSize:      "clamp(32px, 5vw, 48px)",
@@ -28,8 +28,9 @@ export default function ExperiencePage() {
           }}>
             Experience
           </h1>
-          <p style={{ fontSize: "15px", color: "var(--dim)", maxWidth: "480px", lineHeight: 1.7 }}>
-            Industry experience, technical skills, and tools.
+          <p style={{ fontSize: "15px", color: "var(--dim)", maxWidth: "520px", lineHeight: 1.7 }}>
+            AI externship at Outamation building production document-intelligence systems,
+            and the technical toolkit that got me there.
           </p>
         </div>
 

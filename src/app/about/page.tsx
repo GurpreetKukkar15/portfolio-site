@@ -24,13 +24,9 @@ export default function AboutPage() {
             fontWeight:    700,
             letterSpacing: "-0.025em",
             color:         "var(--text)",
-            marginBottom:  "12px",
           }}>
             About
           </h1>
-          <p style={{ fontSize: "15px", color: "var(--dim)", maxWidth: "480px", lineHeight: 1.7 }}>
-            MS CS at USC, graduating December 2026. Backend, ML, and systems.
-          </p>
         </div>
 
         {/* Two-column layout */}
@@ -44,8 +40,8 @@ export default function AboutPage() {
               {BIO.map((para, i) => (
                 <p key={i} style={{ fontSize: "15px", color: "var(--dim)", lineHeight: 1.8 }}>{para}</p>
               ))}
-              <p style={{ fontSize: "15px", color: "var(--text)", fontWeight: 500, lineHeight: 1.8 }}>
-                Seeking Summer 2026 SDE / ML internships. F-1 · CPT / OPT eligible — no sponsorship required.
+              <p style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--lo)", lineHeight: 1.7 }}>
+                Seeking Summer 2026 SDE / ML internships &nbsp;·&nbsp; F-1 · CPT / OPT eligible · no sponsorship required
               </p>
             </div>
 
@@ -57,7 +53,7 @@ export default function AboutPage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 {ACHIEVEMENTS.map((a) => (
                   <div key={a.award} style={{ display: "flex", gap: "14px", alignItems: "baseline" }}>
-                    <span style={{ color: "var(--border-hi)", flexShrink: 0, fontSize: "13px" }}>—</span>
+                    <span style={{ color: "var(--lo)", flexShrink: 0, fontSize: "13px" }}>—</span>
                     <span style={{ fontSize: "14px", color: "var(--dim)" }}>
                       <span style={{ color: "var(--text)", fontWeight: 600 }}>{a.award}</span>
                       &nbsp;&nbsp;{a.detail}

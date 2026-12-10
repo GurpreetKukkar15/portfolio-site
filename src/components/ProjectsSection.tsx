@@ -36,11 +36,6 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects">
-      <div className="section-title">
-        <h2>Projects</h2>
-        <div className="rule-line" />
-      </div>
-
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
         {featured.map((p) => (
           <div key={p.id} className="proj-card">
