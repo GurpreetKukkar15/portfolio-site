@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     status:   "archived",
     featured: true,
     year:     2026,
-    links:    {},
+    links:    { github: "https://github.com/pavan-r411/TrojanFork-Backend" },
   },
   {
     id:       "doclens",
