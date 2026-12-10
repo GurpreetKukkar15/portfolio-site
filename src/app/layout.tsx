@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Instrument_Sans } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { PLAYER } from "@/config/portfolio";
 
-const serif = DM_Serif_Display({
+const serif = Fraunces({
   subsets:  ["latin"],
-  weight:   "400",
+  axes:     ["opsz"],
   style:    ["normal", "italic"],
   variable: "--font-serif",
   display:  "swap",
 });
 
-const sans = Instrument_Sans({
+const sans = Inter({
   subsets:  ["latin"],
-  weight:   ["400", "500", "600"],
+  weight:   ["400", "500", "600", "700"],
   variable: "--font-sans",
   display:  "swap",
 });
