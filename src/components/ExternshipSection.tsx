@@ -1,9 +1,8 @@
 "use client";
 
-const EXPERIENCE = {
+const EXP = {
   role:    "AI Extern",
   company: "Outamation",
-  program: "Advanced AI-Powered Document Insights and Data Extraction",
   period:  "Mar 2026 – Dec 2026",
   project: "MortgageLens",
   summary: "End-to-end document-intelligence pipeline that processes five mortgage document types from bundled PDFs — spanning OCR, structured extraction, LLM-based reasoning, hybrid retrieval, and a two-agent evaluation framework.",
@@ -23,22 +22,12 @@ const TECH = [
 
 export default function ExternshipSection() {
   return (
-    <section id="externship" className="py-32 px-6 sm:px-12 max-w-5xl mx-auto">
-      <div className="rule mb-16" />
-
-      <div className="flex items-baseline justify-between mb-14">
-        <h2 className="subheading">Experience</h2>
-        <span
-          style={{
-            fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "#34d399", background: "rgba(52,211,153,0.1)",
-            border: "1px solid rgba(52,211,153,0.25)",
-            borderRadius: "99px", padding: "3px 12px",
-          }}
-        >
-          Complete
-        </span>
+    <section id="externship">
+      {/* Section header */}
+      <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "40px" }}>
+        <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "13px", color: "var(--accent)", fontWeight: 400 }}>02.</span>
+        <h2 style={{ fontSize: "16px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text)" }}>Experience</h2>
+        <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
       </div>
 
       {/* Experience card */}
@@ -46,98 +35,73 @@ export default function ExternshipSection() {
         style={{
           background: "var(--card)",
           border: "1px solid var(--border)",
-          borderRadius: "14px",
+          borderRadius: "10px",
           overflow: "hidden",
+          transition: "border-color 0.25s",
         }}
+        onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent-border)")}
+        onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")}
       >
-        {/* Header */}
-        <div
-          style={{
-            padding: "28px 32px 24px",
-            borderBottom: "1px solid var(--border)",
-            background: "rgba(34,211,238,0.03)",
-          }}
-        >
-          <div className="flex items-start justify-between gap-6 flex-wrap">
+        {/* Card header */}
+        <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--border)", background: "rgba(100,255,218,0.02)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap" }}>
             <div>
-              <div className="flex items-center gap-3 mb-1 flex-wrap">
-                <span
-                  className="serif"
-                  style={{ fontSize: "clamp(18px, 2.5vw, 24px)", color: "var(--text)" }}
-                >
-                  {EXPERIENCE.role}
-                </span>
-                <span style={{ fontSize: "14px", color: "var(--accent)", fontWeight: 600 }}>
-                  @ {EXPERIENCE.company}
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px", flexWrap: "wrap" }}>
+                <span style={{ fontFamily: "var(--font-serif)", fontSize: "18px", fontWeight: 300, color: "var(--text)" }}>{EXP.role}</span>
+                <span style={{ fontSize: "14px", color: "var(--accent)", fontWeight: 600 }}>@ {EXP.company}</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "12px", color: "var(--lo)" }}>{EXP.period}</span>
+                <span style={{
+                  fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em",
+                  color: "var(--accent)", background: "var(--accent-dim)",
+                  border: "1px solid var(--accent-border)", borderRadius: "99px",
+                  padding: "2px 8px",
+                }}>
+                  COMPLETE
                 </span>
               </div>
-              <p style={{ fontSize: "13px", color: "var(--lo)", fontWeight: 400 }}>
-                {EXPERIENCE.program}
-              </p>
             </div>
-            <span style={{ fontSize: "13px", color: "var(--lo)", fontWeight: 400, whiteSpace: "nowrap" }}>
-              {EXPERIENCE.period}
-            </span>
           </div>
         </div>
 
-        {/* Body */}
-        <div style={{ padding: "28px 32px" }}>
-
+        {/* Card body */}
+        <div style={{ padding: "20px 24px" }}>
           {/* Project label */}
-          <div className="flex items-center gap-3 mb-5">
-            <span className="label">Project</span>
-            <span
-              style={{
-                fontSize: "13px", fontWeight: 700, letterSpacing: "0.02em",
-                color: "var(--accent)",
-              }}
-            >
-              {EXPERIENCE.project}
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
+            <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--lo)" }}>project</span>
+            <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "13px", color: "var(--accent)", fontWeight: 600 }}>
+              {EXP.project}
             </span>
           </div>
 
-          {/* Summary */}
-          <p style={{ fontSize: "15px", color: "var(--dim)", lineHeight: 1.75, marginBottom: "24px", maxWidth: "700px" }}>
-            {EXPERIENCE.summary}
+          <p style={{ fontSize: "14px", color: "var(--dim)", lineHeight: 1.8, marginBottom: "20px" }}>
+            {EXP.summary}
           </p>
 
           {/* Bullets */}
-          <div className="space-y-4 mb-8">
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" }}>
             {BULLETS.map((b, i) => (
-              <div key={i} className="flex gap-4">
-                <span
-                  style={{
-                    width: "5px", height: "5px", borderRadius: "50%",
-                    background: "var(--accent)", flexShrink: 0,
-                    display: "inline-block", marginTop: "9px",
-                  }}
-                />
-                <p style={{ fontSize: "14px", color: "var(--dim)", lineHeight: 1.8, fontWeight: 400 }}>
-                  {b}
-                </p>
+              <div key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                <span style={{ color: "var(--accent)", fontFamily: "SF Mono, Fira Code, monospace", fontSize: "12px", flexShrink: 0, marginTop: "3px" }}>▸</span>
+                <p style={{ fontSize: "13px", color: "var(--dim)", lineHeight: 1.8, fontWeight: 400 }}>{b}</p>
               </div>
             ))}
           </div>
 
-          {/* Tech tags */}
-          <div>
-            <p className="label mb-3">Stack</p>
-            <div className="flex flex-wrap gap-2">
-              {TECH.map((t) => (
-                <span
-                  key={t}
-                  style={{
-                    fontSize: "12px", fontWeight: 500,
-                    color: "var(--lo)", background: "rgba(255,255,255,0.03)",
-                    border: "1px solid var(--border)", borderRadius: "6px",
-                    padding: "4px 10px",
-                  }}
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
+          {/* Tech */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            {TECH.map((t) => (
+              <span key={t} style={{
+                fontFamily: "SF Mono, Fira Code, monospace",
+                fontSize: "11px", color: "var(--accent)",
+                background: "var(--accent-dim)",
+                border: "1px solid var(--accent-border)",
+                borderRadius: "4px", padding: "3px 10px",
+              }}>
+                {t}
+              </span>
+            ))}
           </div>
         </div>
       </div>

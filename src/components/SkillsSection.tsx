@@ -3,18 +3,25 @@ import { SKILL_GROUPS } from "@/config/portfolio";
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-32 px-6 sm:px-12 max-w-5xl mx-auto">
-      <div className="rule mb-16" />
-
-      <div className="flex items-baseline justify-between mb-14">
-        <h2 className="subheading">Skills</h2>
+    <section id="skills">
+      {/* Section header */}
+      <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "40px" }}>
+        <span style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "13px", color: "var(--accent)", fontWeight: 400 }}>04.</span>
+        <h2 style={{ fontSize: "16px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text)" }}>Skills</h2>
+        <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-12">
+      <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
         {SKILL_GROUPS.map((group) => (
           <div key={group.category}>
-            <p className="label mb-5">{group.category}</p>
-            <div className="flex flex-wrap gap-2">
+            <p style={{
+              fontFamily: "SF Mono, Fira Code, monospace",
+              fontSize: "12px", fontWeight: 400, color: "var(--accent)",
+              marginBottom: "12px", letterSpacing: "0.08em",
+            }}>
+              {group.category}
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {group.skills.map((skill) => (
                 <span key={skill} className="skill-tag">{skill}</span>
               ))}
