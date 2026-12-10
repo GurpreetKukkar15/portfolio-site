@@ -5,7 +5,7 @@ import { PLAYER } from "@/config/portfolio";
 const CHANNELS = [
   { label: "Email",    href: `mailto:${PLAYER.email}`,     val: PLAYER.email       },
   { label: "GitHub",   href: PLAYER.github.primary.url,    val: "GurpreetKukkar15" },
-  { label: "LinkedIn", href: `https://${PLAYER.linkedin}`, val: "gurpreetkukkar15" },
+  { label: "LinkedIn", href: PLAYER.linkedin,              val: "gurpreetkukkar15" },
 ];
 
 export default function ContactSection() {
@@ -78,7 +78,7 @@ export default function ContactSection() {
         <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
             <div>
-              <label style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--accent)", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
+              <label style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--lo)", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
                 Name
               </label>
               <input
@@ -90,7 +90,7 @@ export default function ContactSection() {
               />
             </div>
             <div>
-              <label style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--accent)", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
+              <label style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--lo)", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
                 Email
               </label>
               <input
@@ -104,7 +104,7 @@ export default function ContactSection() {
             </div>
           </div>
           <div>
-            <label style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--accent)", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
+            <label style={{ fontFamily: "SF Mono, Fira Code, monospace", fontSize: "11px", color: "var(--lo)", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
               Message
             </label>
             <textarea

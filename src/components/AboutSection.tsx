@@ -72,7 +72,7 @@ export default function AboutSection() {
                 {ed.period}
               </span>
             </div>
-            <p style={{ fontSize: "13px", color: "var(--accent)", fontWeight: 500, marginBottom: "8px" }}>
+            <p style={{ fontSize: "13px", color: "var(--dim)", fontWeight: 400, marginBottom: "8px" }}>
               {ed.school}&nbsp;&nbsp;·&nbsp;&nbsp;<span style={{ color: "var(--lo)" }}>{ed.gpa}</span>
             </p>
             <p style={{ fontSize: "12px", color: "var(--lo)", lineHeight: 1.7 }}>

@@ -3,20 +3,21 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────
-   Goldman Sachs-inspired palette
-   Dark navy · gold accent · clean corporate typography
+   Minimal monochromatic palette
+   Near-black · white hierarchy · Inter + JetBrains Mono
    ───────────────────────────────────────────────────── */
 :root {
-  --bg:            #080c14;    /* deep navy-black */
-  --card:          #0d1420;    /* dark card surface */
-  --border:        #1a2535;    /* subtle border */
-  --border-hi:     #263650;    /* hover border */
-  --text:          #e8edf4;    /* cool off-white */
-  --dim:           #8899aa;    /* muted body text */
-  --lo:            #4a5a6e;    /* very muted / labels */
-  --accent:        #c8a84b;    /* GS gold */
-  --accent-dim:    rgba(200,168,75,0.08);
-  --accent-border: rgba(200,168,75,0.22);
+  --bg:            #08080b;
+  --card:          #111115;
+  --border:        #1e1e26;
+  --border-hi:     #2a2a36;
+  --text:          #e4e4e7;
+  --dim:           #a1a1aa;
+  --lo:            #52525b;
+  --accent:        #e4e4e7;
+  --accent-dim:    rgba(228,228,231,0.06);
+  --accent-border: rgba(228,228,231,0.12);
+  --font-serif:    var(--font-sans);   /* redirect → Inter */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,10 +37,10 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 2px; }
 
-/* ── Heading (Plus Jakarta Sans, heavy) ────────────── */
+/* ── Heading ────────────────────────────────────────── */
 .serif {
-  font-family: var(--font-serif), -apple-system, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 700;
   letter-spacing: -0.025em;
 }
 
@@ -48,15 +49,15 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 .section-title h2 {
-  font-family: var(--font-serif), sans-serif;
+  font-family: var(--font-mono), monospace;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--lo);
   white-space: nowrap;
 }
 .section-title .rule-line {
@@ -65,28 +66,28 @@ body {
   background: var(--border);
 }
 
-/* ── Cards ─────────────────────────────────────────── */
+/* ── Project cards ──────────────────────────────────── */
 .proj-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 28px;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 .proj-card:hover {
-  border-color: var(--accent-border);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border-color: var(--border-hi);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
 /* ── Tech pill ─────────────────────────────────────── */
 .tech-pill {
-  font-family: "SF Mono", "Fira Code", "Roboto Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-border);
+  font-weight: 400;
+  color: var(--dim);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-hi);
   border-radius: 3px;
   padding: 3px 10px;
   display: inline-block;
@@ -97,7 +98,7 @@ body {
   font-size: 13px;
   font-weight: 400;
   color: var(--dim);
-  background: rgba(255,255,255,0.025);
+  background: rgba(255,255,255,0.03);
   border: 1px solid var(--border);
   border-radius: 3px;
   padding: 6px 14px;
@@ -105,8 +106,8 @@ body {
   transition: color 0.2s, border-color 0.2s;
 }
 .skill-tag:hover {
-  color: var(--accent);
-  border-color: var(--accent-border);
+  color: var(--text);
+  border-color: var(--border-hi);
 }
 
 /* ── Status pills ──────────────────────────────────── */
@@ -133,40 +134,38 @@ body {
 .btn {
   display: inline-block;
   font-family: var(--font-sans), sans-serif;
-  font-size: 12px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--accent); background: transparent;
-  border: 1px solid var(--accent);
-  border-radius: 3px; padding: 13px 28px;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--border-hi);
+  border-radius: 4px; padding: 11px 24px;
   text-decoration: none; cursor: pointer;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 .btn:hover {
-  background: var(--accent-dim);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(200,168,75,0.12);
+  background: rgba(255,255,255,0.05);
+  border-color: var(--dim);
 }
 
 .btn-ghost {
   display: inline-block;
   font-family: var(--font-sans), sans-serif;
-  font-size: 12px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--dim); background: transparent;
-  border: 1px solid var(--border-hi);
-  border-radius: 3px; padding: 12px 28px;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--lo); background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 10px 24px;
   text-decoration: none; cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
 .btn-ghost:hover {
-  color: var(--accent); border-color: var(--accent);
-  transform: translateY(-2px);
+  color: var(--text); border-color: var(--border-hi);
 }
 
 /* ── Form inputs ───────────────────────────────────── */
 .input {
   width: 100%;
-  background: rgba(255,255,255,0.025);
+  background: rgba(255,255,255,0.03);
   border: 1px solid var(--border);
   border-radius: 4px;
   color: var(--text);
@@ -177,17 +176,26 @@ body {
   transition: border-color 0.2s;
 }
 .input::placeholder { color: var(--lo); }
-.input:focus { border-color: var(--accent); }
+.input:focus { border-color: var(--border-hi); }
 textarea.input { resize: none; min-height: 120px; }
 
 /* ── Metric chip ───────────────────────────────────── */
 .metric-chip {
   display: inline-block;
-  font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px; font-weight: 500;
-  color: var(--accent); background: var(--accent-dim);
-  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px; font-weight: 400;
+  color: var(--dim); background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-hi);
   border-radius: 3px; padding: 3px 10px;
+}
+
+/* ── Nav responsive ────────────────────────────────── */
+.desktop-nav { display: flex; }
+.mobile-menu-btn { display: none; }
+
+@media (max-width: 640px) {
+  .desktop-nav    { display: none !important; }
+  .mobile-menu-btn { display: block !important; }
 }
 
 /* ── Fade animation ────────────────────────────────── */

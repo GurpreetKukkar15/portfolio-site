@@ -51,7 +51,7 @@ export default function ExternshipSection() {
               <span style={{ fontFamily: "var(--font-serif)", fontWeight: 700, fontSize: "17px", color: "var(--text)" }}>
                 {EXP.role}
               </span>
-              <span style={{ fontSize: "14px", color: "var(--accent)", fontWeight: 600 }}>
+              <span style={{ fontSize: "14px", color: "var(--dim)", fontWeight: 400 }}>
                 @ {EXP.company}
               </span>
               <span style={{

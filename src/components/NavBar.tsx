@@ -2,122 +2,174 @@
 import { useState, useEffect } from "react";
 import { PLAYER, NAV_LINKS } from "@/config/portfolio";
 
+const SECTION_IDS = ["about", "externship", "projects", "skills", "contact"];
+
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
+  const [active,   setActive]   = useState("");
   const [open,     setOpen]     = useState(false);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", fn);
-    return () => window.removeEventListener("scroll", fn);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const offset = window.innerHeight * 0.35;
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(SECTION_IDS[i]);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          setActive(SECTION_IDS[i]);
+          return;
+        }
+      }
+      setActive("");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const go = (href: string) => {
     setOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-      style={{
-        backgroundColor: scrolled ? "rgba(9,9,11,0.90)" : "transparent",
-        backdropFilter:   scrolled ? "blur(16px)"        : "none",
-        borderBottom:     scrolled ? "1px solid var(--border)" : "none",
-      }}
-    >
-      <div className="max-w-5xl mx-auto px-6 sm:px-12 py-5 flex items-center justify-between">
+    <nav style={{
+      position:        "fixed",
+      top:             0,
+      left:            0,
+      right:           0,
+      zIndex:          100,
+      backgroundColor: scrolled ? "rgba(8,8,11,0.88)" : "transparent",
+      backdropFilter:  scrolled ? "blur(16px)"         : "none",
+      borderBottom:    scrolled ? "1px solid var(--border)" : "none",
+      transition:      "background 0.3s, border-color 0.3s, backdrop-filter 0.3s",
+    }}>
+      <div style={{
+        maxWidth:       "900px",
+        margin:         "0 auto",
+        padding:        "0 clamp(20px, 5vw, 56px)",
+        height:         "64px",
+        display:        "flex",
+        alignItems:     "center",
+        justifyContent: "space-between",
+      }}>
 
+        {/* Name / logo */}
         <button
-          onClick={() => go("#hero")}
-          className="serif"
-          style={{ fontSize: "17px", color: "var(--text)", letterSpacing: "-0.02em" }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          style={{
+            fontSize:   "15px",
+            fontWeight: 600,
+            letterSpacing: "-0.01em",
+            color:      "var(--text)",
+            background: "none",
+            border:     "none",
+            cursor:     "pointer",
+            fontFamily: "var(--font-sans)",
+          }}
         >
           {PLAYER.name}
         </button>
 
-        <div className="hidden sm:flex items-center gap-8">
-          {NAV_LINKS.map((l) => (
-            <button
-              key={l.href}
-              onClick={() => go(l.href)}
-              style={{
-                fontSize: "13px",
-                fontWeight: 500,
-                letterSpacing: "0.02em",
-                color: "var(--lo)",
-                cursor: "pointer",
-                transition: "color 0.25s",
-                background: "none",
-                border: "none",
-                fontFamily: "var(--font-sans)",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--lo)")}
-            >
-              {l.label}
-            </button>
-          ))}
+        {/* Desktop nav */}
+        <div className="desktop-nav" style={{ alignItems: "center", gap: "32px" }}>
+          {NAV_LINKS.map((l) => {
+            const id       = l.href.replace("#", "");
+            const isActive = active === id;
+            return (
+              <button
+                key={l.href}
+                onClick={() => go(l.href)}
+                style={{
+                  fontSize:   "13px",
+                  fontWeight: isActive ? 600 : 400,
+                  color:      isActive ? "var(--text)" : "var(--lo)",
+                  background: "none",
+                  border:     "none",
+                  cursor:     "pointer",
+                  fontFamily: "var(--font-sans)",
+                  letterSpacing: "0.01em",
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = isActive ? "var(--text)" : "var(--lo)")}
+              >
+                {l.label}
+              </button>
+            );
+          })}
           <a
             href={PLAYER.resume}
             download
             style={{
-              fontSize: "13px",
-              fontWeight: 600,
-              letterSpacing: "0.04em",
-              background: "var(--card)",
-              color: "var(--dim)",
-              border: "1px solid var(--border)",
-              padding: "8px 20px",
-              borderRadius: "7px",
+              fontSize:      "12px",
+              fontWeight:    500,
+              letterSpacing: "0.05em",
+              color:         "var(--text)",
+              border:        "1px solid var(--border-hi)",
+              padding:       "7px 18px",
+              borderRadius:  "4px",
               textDecoration: "none",
-              transition: "all 0.25s",
-              whiteSpace: "nowrap",
-              display: "inline-block",
+              transition:    "border-color 0.2s, background 0.2s",
             }}
             onMouseEnter={(e) => {
               const el = e.currentTarget as HTMLElement;
-              el.style.borderColor = "var(--border-hi)";
-              el.style.color = "var(--text)";
+              el.style.borderColor = "var(--dim)";
+              el.style.background  = "rgba(255,255,255,0.04)";
             }}
             onMouseLeave={(e) => {
               const el = e.currentTarget as HTMLElement;
-              el.style.borderColor = "var(--border)";
-              el.style.color = "var(--dim)";
+              el.style.borderColor = "var(--border-hi)";
+              el.style.background  = "transparent";
             }}
           >
-            Resume
+            Resume ↗
           </a>
         </div>
 
+        {/* Mobile toggle */}
         <button
-          className="sm:hidden"
+          className="mobile-menu-btn"
           onClick={() => setOpen(!open)}
           style={{
-            fontSize: "13px", fontWeight: 500, letterSpacing: "0.08em",
-            textTransform: "uppercase", cursor: "pointer",
-            background: "none", border: "none",
-            color: "var(--lo)", fontFamily: "var(--font-sans)",
+            fontSize:      "12px",
+            fontWeight:    500,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color:         "var(--lo)",
+            background:    "none",
+            border:        "none",
+            cursor:        "pointer",
+            fontFamily:    "var(--font-sans)",
           }}
         >
           {open ? "Close" : "Menu"}
         </button>
       </div>
 
+      {/* Mobile drawer */}
       {open && (
-        <div
-          className="sm:hidden px-6 py-6 space-y-5"
-          style={{ backgroundColor: "rgba(9,9,11,0.98)", borderTop: "1px solid var(--border)" }}
-        >
+        <div style={{
+          backgroundColor: "rgba(8,8,11,0.98)",
+          borderTop:       "1px solid var(--border)",
+          padding:         "16px clamp(20px, 5vw, 56px) 24px",
+        }}>
           {NAV_LINKS.map((l) => (
             <button
               key={l.href}
               onClick={() => go(l.href)}
-              className="block w-full text-left"
               style={{
-                fontSize: "14px", fontWeight: 500, color: "var(--dim)",
-                cursor: "pointer", background: "none", border: "none",
-                fontFamily: "var(--font-sans)", padding: "4px 0",
+                display:    "block",
+                width:      "100%",
+                textAlign:  "left",
+                fontSize:   "14px",
+                fontWeight: 400,
+                color:      "var(--dim)",
+                background: "none",
+                border:     "none",
+                borderBottom: "1px solid var(--border)",
+                cursor:     "pointer",
+                fontFamily: "var(--font-sans)",
+                padding:    "12px 0",
               }}
             >
               {l.label}
@@ -127,14 +179,19 @@ export default function NavBar() {
             href={PLAYER.resume}
             download
             style={{
-              display: "inline-block", fontSize: "13px", fontWeight: 600,
-              background: "var(--card)", color: "var(--dim)",
-              border: "1px solid var(--border)",
-              padding: "10px 24px", borderRadius: "7px",
-              textDecoration: "none", marginTop: "8px",
+              display:       "inline-block",
+              marginTop:     "16px",
+              fontSize:      "12px",
+              fontWeight:    500,
+              letterSpacing: "0.05em",
+              color:         "var(--text)",
+              border:        "1px solid var(--border-hi)",
+              padding:       "8px 20px",
+              borderRadius:  "4px",
+              textDecoration: "none",
             }}
           >
-            Resume
+            Resume ↗
           </a>
         </div>
       )}

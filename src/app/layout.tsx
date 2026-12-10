@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PLAYER } from "@/config/portfolio";
 
-// Plus Jakarta Sans — bold geometric sans used for headings (GS-style)
-const heading = Plus_Jakarta_Sans({
+const sans = Inter({
   subsets:  ["latin"],
-  weight:   ["600", "700", "800"],
-  variable: "--font-serif",   // reuse --font-serif variable for headings
+  weight:   ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
   display:  "swap",
 });
 
-// Inter — clean body text
-const sans = Inter({
+const mono = JetBrains_Mono({
   subsets:  ["latin"],
-  weight:   ["400", "500", "600"],
-  variable: "--font-sans",
+  weight:   ["400", "500"],
+  variable: "--font-mono",
   display:  "swap",
 });
 
@@ -32,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${heading.variable} ${sans.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
